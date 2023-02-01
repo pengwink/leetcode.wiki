@@ -4,12 +4,13 @@
 class Solution {
     public int singleNumber(int[] nums) {
         Map<Integer, Integer> map = new HashMap<>();
-        /*把nums数组中的数字存到hashMap中，把个数不同的数字分类，找出只有一个的数字
+        /*把nums数组中的数字存到hashMap中，把个数不同的数字分类，找出只有一个的数字*/
         for (Integer i : nums) {
             Integer count = map.get(i);//如果map没有该值返回null
             count = count == null ? 1 : ++count;
             map.put(i, count);
         }
+        /*从哈希表中找出单个的数字*/
         for (Integer i : map.keySet()) {
             Integer count = map.get(i);
             if (count == 1) {
